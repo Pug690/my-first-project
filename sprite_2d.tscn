@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://drwfnt76mo8ud"]
+
+[ext_resource type="Texture2D" uid="uid://b5xkum2j1gy5e" path="res://red.png" id="1_f7cmv"]
+[ext_resource type="Script" uid="uid://btmcna2k4dky" path="res://nothingthathastodowithsprite2d.gd" id="2_mehiu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mehiu"]
+size = Vector2(220, 220)
+
+[node name="Sprite2D" type="Sprite2D"]
+texture = ExtResource("1_f7cmv")
+script = ExtResource("2_mehiu")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_mehiu")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
